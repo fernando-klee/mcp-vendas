@@ -48,7 +48,7 @@ Pré-requisitos: Python 3.10+ e um banco `vendas.db` em `data/` (copie do [`proj
 
 ~~~bash
 python -m venv .venv
-source .venv/Scripts/activate   # Git Bash
+source .venv/Scripts/activate   # Git Bash (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
 
 # Testar no MCP Inspector (interface web oficial)
@@ -59,13 +59,22 @@ No Inspector: **Connect** → aba **Tools** → rode `descrever_tabelas` e depoi
 
 ## 🔌 Como conectar em cada cliente
 
+> Os exemplos usam o layout do Windows (`.venv/Scripts/python.exe`). Em
+> Linux/macOS, o interpretador fica em `.venv/bin/python` — ajuste os caminhos
+> conforme o seu sistema.
+>
+> Substitua `<CAMINHO_DO_PROJETO>` pelo caminho absoluto da pasta do projeto.
+> No Git Bash, `cd` até a pasta e rode `pwd`; no PowerShell, use
+> `(Get-Location).Path`.
+
 ### Claude Code CLI
 
 ~~~bash
-claude mcp add vendas -- C:/projetos_llm/mcp-vendas/.venv/Scripts/python.exe C:/projetos_llm/mcp-vendas/server.py
+claude mcp add vendas -- <CAMINHO_DO_PROJETO>/.venv/Scripts/python.exe <CAMINHO_DO_PROJETO>/server.py
 ~~~
 
-> Use o caminho **absoluto** do Python do `.venv` (no Windows, caminhos relativos podem dar "Connection closed").
+> Use o caminho **absoluto** do Python do `.venv` — no Windows, caminhos
+> relativos podem dar "Connection closed".
 
 ### Cline (VS Code)
 
@@ -75,8 +84,8 @@ claude mcp add vendas -- C:/projetos_llm/mcp-vendas/.venv/Scripts/python.exe C:/
 {
   "mcpServers": {
     "vendas": {
-      "command": "C:/projetos_llm/mcp-vendas/.venv/Scripts/python.exe",
-      "args": ["C:/projetos_llm/mcp-vendas/server.py"],
+      "command": "<CAMINHO_DO_PROJETO>/.venv/Scripts/python.exe",
+      "args": ["<CAMINHO_DO_PROJETO>/server.py"],
       "disabled": false
     }
   }
@@ -91,8 +100,8 @@ claude mcp add vendas -- C:/projetos_llm/mcp-vendas/.venv/Scripts/python.exe C:/
 {
   "mcpServers": {
     "vendas": {
-      "command": "C:/projetos_llm/mcp-vendas/.venv/Scripts/python.exe",
-      "args": ["C:/projetos_llm/mcp-vendas/server.py"]
+      "command": "<CAMINHO_DO_PROJETO>/.venv/Scripts/python.exe",
+      "args": ["<CAMINHO_DO_PROJETO>/server.py"]
     }
   }
 }
