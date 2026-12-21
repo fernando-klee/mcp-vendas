@@ -1,18 +1,14 @@
-import json
-import sqlite3
+import sys
 from pathlib import Path
 
 from mcp.server import MCPServer
 
-DB_PATH = Path(__file__).resolve().parent / "data" / "vendas.db"
+# Permite importar db_tools mesmo quando o server.py é executado de outro cwd.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import db_tools  # noqa: E402
 
 mcp = MCPServer("vendas")
-
-
-def _connect():
-    """Abre o banco em modo read-only via URI."""
-    uri = f"{DB_PATH.as_uri()}?mode=ro"
-    return sqlite3.connect(uri, uri=True)
 
 
 @mcp.tool()
@@ -21,16 +17,7 @@ def descrever_tabelas() -> str:
 
     Use esta ferramenta ANTES de consultar_banco para conhecer o schema.
     """
-    conn = _connect()
-    try:
-        rows = conn.execute(
-            "SELECT name, sql FROM sqlite_master "
-            "WHERE type='table' AND sql IS NOT NULL "
-            "ORDER BY name"
-        ).fetchall()
-        return "\n\n".join(sql for _, sql in rows)
-    finally:
-        conn.close()
+    return db_tools.descrever_tabelas()
 
 
 @mcp.tool()
@@ -40,24 +27,7 @@ def consultar_banco(sql: str) -> str:
     Apenas comandos SELECT são permitidos. Use descrever_tabelas primeiro
     para conhecer o schema.
     """
-    if not sql.strip().lower().startswith("select"):
-        return json.dumps(
-            {"erro": "Apenas queries SELECT são permitidas (read-only)."},
-            ensure_ascii=False,
-        )
-    conn = _connect()
-    try:
-        cur = conn.execute(sql)
-        colunas = [d[0] for d in cur.description]
-        linhas = cur.fetchall()
-        return json.dumps(
-            {"colunas": colunas, "linhas": linhas},
-            ensure_ascii=False,
-        )
-    except sqlite3.Error as e:
-        return json.dumps({"erro": f"Erro SQL: {e}"}, ensure_ascii=False)
-    finally:
-        conn.close()
+    return db_tools.consultar_banco(sql)
 
 
 if __name__ == "__main__":
