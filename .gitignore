@@ -1,0 +1,19 @@
+# Ambiente virtual
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Dados (banco copiado do projeto-sql-python)
+data/*.db
+data/*.csv
+
+# Segredos
+.env
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
